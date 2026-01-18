@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Work+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0f172a;
+      --ink-muted: #334155;
+      --accent: #0f766e;
+      --accent-bright: #14b8a6;
+      --surface: #ffffff;
+      --line: #cbd5e1;
+      --shadow: 0 18px 38px rgba(15, 23, 42, 0.12);
+      --font-display: "Playfair Display", serif;
+      --font-body: "Work Sans", "Helvetica Neue", sans-serif;
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--ink);
+      background: radial-gradient(1100px circle at 10% 0%, #f0ede6 0%, #e6edf5 35%, #f7f7f2 70%);
+      min-height: 100vh;
+      padding: 30px;
+    }
+
+    h2 {
+      font-family: var(--font-display);
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: var(--ink-muted);
+    }
+
+    .tab {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background-color: var(--surface);
+      border-radius: 14px 14px 0 0;
+      box-shadow: var(--shadow);
+    }
+
+    .tab button {
+      background-color: inherit;
+      float: left;
+      border: none;
+      outline: none;
+      cursor: pointer;
+      padding: 14px 18px;
+      transition: 0.3s;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .tab button:hover {
+      background-color: #f1f5f9;
+    }
+
+    .tab button.active {
+      background: linear-gradient(120deg, var(--accent), var(--accent-bright));
+      color: #ffffff;
+    }
+
+    .tabcontent {
+      display: none;
+      padding: 16px 18px;
+      border: 1px solid var(--line);
+      border-top: none;
+      background: var(--surface);
+      border-radius: 0 0 14px 14px;
+      box-shadow: var(--shadow);
+    }
+  </style>
+</head>
+<body>
+
+<h2>Onglets dynamiques</h2>
+<p>Cliquez sur les boutons du menu :</p>
+
+<div class="tab">
+  <button class="tablinks" onclick="openCity(event, 'London')">Londres</button>
+  <button class="tablinks" onclick="openCity(event, 'Paris')">Paris</button>
+  <button class="tablinks" onclick="openCity(event, 'Tokyo')">Tokyo</button>
+</div>
+
+<div id="London" class="tabcontent">
+  <h3>Londres</h3>
+  <p>Londres est la capitale de l'Angleterre.</p>
+</div>
+
+<div id="Paris" class="tabcontent">
+  <h3>Paris</h3>
+  <p>Paris est la capitale de la France.</p> 
+</div>
+
+<div id="Tokyo" class="tabcontent">
+  <h3>Tokyo</h3>
+  <p>Tokyo est la capitale du Japon.</p>
+</div>
+
+<script>
+function openCity(evt, cityName) {
+  
+    // Get all elements with class="tabcontent" and hide them
+    var tabcontent = document.getElementsByClassName("tabcontent");
+    for (var i = 0; i < tabcontent.length; i++) {
+        tabcontent[i].style.display = "none";
+    }
+
+    // Get all elements with class="tablinks" and remove the class "active"
+    var tablinks = document.getElementsByClassName("tablinks");
+    for (var i = 0; i < tablinks.length; i++) {
+        tablinks[i].className = tablinks[i].className.replace(" active", "");
+    }
+
+    // Show the current tab, and add an "active" class to the button that opened the tab
+    document.getElementById(cityName).style.display = "block";
+    evt.currentTarget.className += " active";
+}
+</script>
+
+</body>
+</html>
